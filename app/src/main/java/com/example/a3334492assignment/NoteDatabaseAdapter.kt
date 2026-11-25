@@ -2,6 +2,8 @@ package com.example.a3334492assignment
 
 import android.content.ContentValues
 import android.content.Context
+import android.database.Cursor
+import android.database.SQLException
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
 import android.database.sqlite.SQLiteOpenHelper
@@ -13,12 +15,9 @@ class NoteDatabaseAdapter (private val dbContext: Context){
 
     companion object{
         const val KEY_DATE = "date"
-
         const val KEY_NOTE = "note"
-
         const val DATABASE_NAME = "saved notes"
-        const val DATABASE_TABLE = "dates"
-
+        const val DATABASE_TABLE = "notes"
         const val DATABASE_VERSION = 1
     }
 
@@ -31,7 +30,7 @@ class NoteDatabaseAdapter (private val dbContext: Context){
 
             override fun onCreate(db : SQLiteDatabase) {
                 db.execSQL(
-                    "create table" + DATABASE_TABLE + "(" +
+                    "create table " + DATABASE_TABLE + "(" +
                             "id integer primary key autoincrement," +
                             "date text not null," +
                             "note text not null)"
@@ -59,6 +58,15 @@ class NoteDatabaseAdapter (private val dbContext: Context){
         contentValues.put(KEY_DATE, date)
         contentValues.put(KEY_NOTE, note)
         return db.insert(DATABASE_TABLE, null, contentValues)
+    }
+
+    @Throws(SQLException::class)
+    fun getNote(rowId: Long): Cursor {
+        val where = "id=$rowId"
+        val columns = arrayOf(
+            KEY_DATE, KEY_NOTE
+        )
+        return db.query(DATABASE_TABLE, columns, where, null, null, null, null, null)
     }
 
 

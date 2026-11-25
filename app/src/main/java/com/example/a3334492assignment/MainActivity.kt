@@ -16,9 +16,9 @@ class MainActivity : AppCompatActivity() {
         setSupportActionBar(toolbar)
 
         val tabLayout = findViewById<TabLayout>(R.id.tab_layout)
-        tabLayout.addTab(tabLayout.newTab().setText(R.string.tab_page1))
-        tabLayout.addTab(tabLayout.newTab().setText(R.string.tab_page2))
-        tabLayout.addTab(tabLayout.newTab().setText(R.string.tab_page3))
+        tabLayout.addTab(tabLayout.newTab())
+        tabLayout.addTab(tabLayout.newTab())
+        tabLayout.addTab(tabLayout.newTab())
         tabLayout.tabGravity = TabLayout.GRAVITY_FILL
 
         val viewPager = findViewById<ViewPager2>(R.id.pager)

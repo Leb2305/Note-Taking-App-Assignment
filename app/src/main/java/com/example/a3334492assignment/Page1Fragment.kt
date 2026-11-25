@@ -1,11 +1,14 @@
 package com.example.a3334492assignment
 
 import android.app.DatePickerDialog
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import java.util.Calendar
@@ -19,7 +22,7 @@ class Page1Fragment : Fragment() {
         } ?: throw Exception("Invalid Activity")
         val view = inflater.inflate(R.layout.page1_fragment, container, false)
         val but = view.findViewById<Button>(R.id.dateButton)
-        val saveButt = view.findViewById<Button>(R.id.saveDateButton)
+        val show = view.findViewById<TextView>(R.id.showSavedDate)
         var displayDate = ""
         but.setOnClickListener {
             val c = Calendar.getInstance()
@@ -30,16 +33,15 @@ class Page1Fragment : Fragment() {
             DatePickerDialog(
                 requireContext(),
                 {_, selectedYear, selectedMonth, selectedDay ->
-                    val selectedDate = "$selectedDay-${selectedMonth + 1}-$selectedYear"
+                    val selectedDate = "$selectedDay/${selectedMonth + 1}/$selectedYear"
                     displayDate = selectedDate
+                    viewModel.date.setValue(displayDate)
+                    Toast.makeText(activity,"Date Selected", Toast.LENGTH_SHORT).show()
+                    show.setText("Selected Date : " + displayDate)
                 },
                 year, month, day
             ).show()
         }
-        saveButt.setOnClickListener {
-            viewModel.date.setValue(displayDate)
-        }
-
         return view
     }
 

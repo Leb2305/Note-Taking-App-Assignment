@@ -24,7 +24,7 @@ class Page3Fragment : Fragment() {
         val dateObserver = Observer<String>{ newValue ->
             dateView.text = newValue.toString()
         }
-        viewModel.value.observe(viewLifecycleOwner, valueObserver)
+        viewModel.note.observe(viewLifecycleOwner, valueObserver)
         viewModel.date.observe(viewLifecycleOwner, dateObserver)
         return v;
     }

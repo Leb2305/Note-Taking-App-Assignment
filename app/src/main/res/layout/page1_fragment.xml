@@ -17,14 +17,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <Button
-        android:id="@+id/saveDateButton"
-        android:layout_width="0dp"
+    <TextView
+        android:id="@+id/showSavedDate"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="39dp"
-        android:background="@color/purple"
-        android:text="Save date"
-        android:textColor="@color/white"
+        android:layout_marginTop="44dp"
+        android:hint="Selected Date"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/dateButton" />
