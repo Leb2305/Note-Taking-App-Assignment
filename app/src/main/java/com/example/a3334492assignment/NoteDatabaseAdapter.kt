@@ -6,7 +6,7 @@ import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteException
 import android.database.sqlite.SQLiteOpenHelper
 
-class NoteDatabase (private val dbContext: Context){
+class NoteDatabaseAdapter (private val dbContext: Context){
     private val DBHelper : DatabaseHelper
 
     private lateinit var db : SQLiteDatabase
@@ -45,7 +45,7 @@ class NoteDatabase (private val dbContext: Context){
         }
 
     @Throws(SQLiteException::class)
-    fun open(): NoteDatabase{
+    fun open(): NoteDatabaseAdapter{
         db = DBHelper.writableDatabase
         return this
     }
