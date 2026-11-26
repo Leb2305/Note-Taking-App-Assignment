@@ -3,4 +3,5 @@
     <string name="tab_page1">Save Date</string>
     <string name="tab_page2">Take Notes</string>
     <string name="tab_page3">View Notes</string>
+    <string name="delete_text">Delete Note</string>
 </resources>

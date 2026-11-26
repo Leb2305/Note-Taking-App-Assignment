@@ -14,6 +14,7 @@ class NoteDatabaseAdapter (private val dbContext: Context){
     private lateinit var db : SQLiteDatabase
 
     companion object{
+        const val KEY_ID = "id"
         const val KEY_DATE = "date"
         const val KEY_NOTE = "note"
         const val DATABASE_NAME = "saved notes"
@@ -60,13 +61,23 @@ class NoteDatabaseAdapter (private val dbContext: Context){
         return db.insert(DATABASE_TABLE, null, contentValues)
     }
 
-    @Throws(SQLException::class)
-    fun getNote(rowId: Long): Cursor {
-        val where = "id=$rowId"
-        val columns = arrayOf(
-            KEY_DATE, KEY_NOTE
-        )
-        return db.query(DATABASE_TABLE, columns, where, null, null, null, null, null)
+    @Throws(SQLiteException::class)
+    fun getAllNotes(): List<SavedNote> {
+        val columns = arrayOf(KEY_ID, KEY_DATE, KEY_NOTE)
+        val allNotes = mutableListOf<SavedNote>()
+        val result = db.query(DATABASE_TABLE, columns, null,null,null,null,KEY_ID,null)
+        val id = result.getColumnIndexOrThrow(KEY_ID)
+        val date = result.getColumnIndexOrThrow(KEY_DATE)
+        val note = result.getColumnIndexOrThrow(KEY_NOTE)
+        while (result.moveToNext() == true){
+            val noteID = result.getLong(id)
+            val noteDate = result.getString(date)
+            val noteDetails = result.getString(note)
+            val newNote = SavedNote(noteID,noteDate, noteDetails)
+            allNotes.add(newNote)
+        }
+        result.close()
+        return allNotes
     }
 
 
