@@ -57,6 +57,16 @@ class MyViewModel(application: Application) : AndroidViewModel(application) {
         Log.d(VIEW_MODEL, "All notes Size : " + db.getAllNotes().size.toString())
     }
 
+    fun deleteNote(id: Long) {
+       val isDeleted = db.deleteNote(id)
+        if(isDeleted){
+            listAllNotes()
+        }
+        else{
+            Log.e(VIEW_MODEL, "The note with ID : $id, could not be deleted")
+        }
+    }
+
     override fun onCleared() {
         super.onCleared()
         db.close()

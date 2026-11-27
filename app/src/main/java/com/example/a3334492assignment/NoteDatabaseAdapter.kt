@@ -80,5 +80,11 @@ class NoteDatabaseAdapter (private val dbContext: Context){
         return allNotes
     }
 
+    fun deleteNote(id: Long): Boolean{
+        val where = "$KEY_ID=?"
+        return db.delete(DATABASE_TABLE,where , arrayOf(id.toString())) > 0
+
+    }
+
 
 }
